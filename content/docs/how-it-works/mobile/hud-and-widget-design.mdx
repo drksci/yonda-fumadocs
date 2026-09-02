@@ -1,0 +1,32 @@
+---
+title: "Floating Widget & HUD Design"
+description: "Category: DESIGN | Ref: YONDA-WIDGET | Version: v3.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Floating Widget & HUD Design
+
+> **Category:** `DESIGN` | **Ref:** `YONDA-WIDGET` | **Version:** `v3.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+## Non-Intrusive Floating Widget
+
+When active outside the app or on home screens, Yonda floats a compact translucent pill over active navigation tools.
+
+```
+┌──────────────────────────────────────────────┐
+│  [ Standard Apple Maps / Waze ]              │
+│  Active Navigation                           │
+│                                              │
+├──────────────────────────────────────────────┤
+│ 📻 AUDIO ROAD TRIPPER WIDGET                 │
+│ 🔊 "The Legend of Dead Man's Creek" (3:14)   │
+│ 🍁 [Family Mode] • 🎶 Ambient Music Active    │
+└──────────────────────────────────────────────┘
+```
+
+- **Metrics Bar**: Displays vehicle speed calibration, current data tier, and active themes.
+- **Audio Scrubber**: Shows progress through the active geofence narrative segment.

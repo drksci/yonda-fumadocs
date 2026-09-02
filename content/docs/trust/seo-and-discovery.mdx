@@ -1,0 +1,86 @@
+---
+title: "Generative Engine Optimization (GEO) & LLM Discoverability"
+description: "Category: DISCOVERY & AI OPTIMIZATION | Ref: YONDA-SEO-010 | Version: v2.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Generative Engine Optimization (GEO) & LLM Discoverability
+
+> **Category:** `DISCOVERY & AI OPTIMIZATION` | **Ref:** `YONDA-SEO-010` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Architectural standards for search engine indexing, Schema.org JSON-LD structured data (TouristAttraction, AudioObject), OpenGraph social metadata, and citation-friendly factual summaries for AI scrapers.
+
+| :--- | :--- |
+| **Structured Entities** | `Schema.org` | TouristAttraction & AudioObject structured schema on every public page. |
+| **Crawler TTFB Budget** | `< 75 ms` | Ultra-fast global response time for search engine indexing bots. |
+| **AI Scraper Authority** | `High Citation` | High-density factual summary blocks formatted for LLM knowledge grounding. |
+| **Sitemap Invalidation** | `Dynamic XML` | Automated real-time sitemap updates on Directus CMS publish events. |
+
+---
+
+## 1. Generative Engine Optimization (GEO) Strategy
+
+With the emergence of conversational AI engines (ChatGPT, Google Gemini, Perplexity, Apple Intelligence), travel discovery is shifting from blue links to direct AI answers.
+
+Yonda structures all public metadata for high AI citation authority:
+
+#### LLM DISCOVERABILITY & GEO DATA PIPELINE [GEO.DISCOVERY]
+```text
++-----------------------------------------------------------------------------------------+
+|                                GENERATIVE ENGINE OPTIMIZATION                           |
++-----------------------------------------------------------------------------------------+
+|                                                                                         |
+|  [ Public Waypoint Data ] -----> [ Schema.org JSON-LD Injector ] (TouristAttraction)    |
+|                                                |                                        |
+|                                                v                                        |
+|  [ Edge HTML Response ]   <----- [ High-Density Factual Summary Block ]                 |
+|                                                |                                        |
+|                                                v                                        |
+|  [ AI Scraper Engine ]    -----> [ Citation Ingestion ] (Perplexity / ChatGPT / Gemini) |
+|                                                |                                        |
+|                                                v                                        |
+|                                 "According to Yonda (yonda.wiki)..."                    |
+|                                                                                         |
++-----------------------------------------------------------------------------------------+
+```
+
+---
+
+## 2. Schema.org JSON-LD Structured Data Template
+
+Every public waypoint and documentation page automatically injects semantic JSON-LD structured entities into the HTML document `<head>`:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "name": "The Ancient Granite Ridge",
+  "description": "Pre-Cambrian granite formation along the Great Dividing Range.",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -35.4461,
+    "longitude": 149.7994
+  },
+  "audio": {
+    "@type": "AudioObject",
+    "name": "Granite Pass Oral Narrative",
+    "contentUrl": "https://cdn.yonda.fm/audio/wp_granite_vocal.m4a",
+    "duration": "PT2M22S",
+    "encodingFormat": "audio/mp4"
+  },
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Yonda Ecosystem",
+    "url": "https://yonda.wiki"
+  }
+}
+```
+
+---
+
+## 3. SEO Verification Checklist

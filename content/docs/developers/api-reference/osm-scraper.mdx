@@ -1,0 +1,25 @@
+---
+title: "Automated OpenStreetMap Scraper"
+description: "Category: API | Ref: YONDA-SCRAPER | Version: v3.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Automated OpenStreetMap Scraper
+
+> **Category:** `API` | **Ref:** `YONDA-SCRAPER` | **Version:** `v3.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** The `yonda-api` scraper runs periodic cron extraction jobs querying the Overpass API:
+
+---
+
+```
+[OpenStreetMap Overpass API] ──► [Filter High-Rated Nodes] ──► [AI Summarizer] ──► [Drafts Queue]
+```
+
+- Targets nodes tagged `amenity=bakery`, `amenity=pub`, `tourism=viewpoint`, `historic=*`.
+- Summarizes Google Places and OSM reviews into snappy driving trivia.
+- Writes records to `yonda-cms` marked as `source: ai_generated`.

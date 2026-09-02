@@ -1,0 +1,76 @@
+---
+title: "Anonymous Spatial Telemetry & Civic Insights Dashboard"
+description: "Category: ANALYTICS & CIVIC IMPACT | Ref: YONDA-ANALYTICS-011 | Version: v2.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Anonymous Spatial Telemetry & Civic Insights Dashboard
+
+> **Category:** `ANALYTICS & CIVIC IMPACT` | **Ref:** `YONDA-ANALYTICS-011` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Privacy-by-design spatial analytics architecture: k-anonymity geohash aggregation, differential privacy, economic footfall attribution for local businesses, and interactive civic reporting.
+
+| :--- | :--- |
+| **Privacy Model** | `Differential Privacy` | Zero personal identifiers, device advertising IDs, or persistent GPS tracking. |
+| **Spatial Aggregation** | `Geohash Level 6` | All transit and dwell metrics bucketed into ~1.2 km² spatial cells. |
+| **Economic Attribution** | `Bypass Conversion` | Measurable correlation between 5 km approach stories and town turn-ins. |
+| **Reporting Tiers** | `3 Dashboards` | Dedicated views for Municipal Councils, Local Businesses, and Cultural Elders. |
+
+---
+
+## 1. Interactive Insights Dashboard (Live Simulation)
+
+Below is an interactive preview of the real-time analytics portal available to regional municipal councils, chamber of commerce business partners, and cultural custodians:
+
+---
+
+## 2. Privacy-by-Design Spatial Telemetry Architecture
+
+Traditional digital analytics track individual user cookies, device fingerprints, and persistent coordinate paths. Yonda strictly rejects individual tracking in favor of **differential spatial aggregation**:
+
+#### DIFFERENTIAL SPATIAL AGGREGATION PIPELINE [PRIVACY.SPEC]
+```text
++-----------------------------------------------------------------------------------------+
+|                               ANONYMOUS TELEMETRY PIPELINE                              |
++-----------------------------------------------------------------------------------------+
+|                                                                                         |
+|  [ Vehicle Client GPS Event ] (Local Hardware)                                          |
+|  - Story Triggered / Completed                                                          |
+|  - Vehicle Turn-In & Dwell (> 15 min stop)                                              |
+|                                                                                         |
+|                 v (Strip Device IDs & Timestamps -> Add Laplace Noise: ε = 0.5)         |
+|                                                                                         |
+|  [ Ingest Edge Function ]                                                               |
+|  - Truncate Coordinates -> Geohash Level 6 Spatial Bucket (~1.2 km²)                    |
+|                                                                                         |
+|                 v (Increment Hourly Aggregate Histogram)                                |
+|                                                                                         |
+|  [ PostGIS Rollup View ]                                                                |
+|  - hourly_traffic_count | story_completions | dwell_histogram | turn_in_rate            |
+|                                                                                         |
+|                 v                                                                       |
+|  [ Directus Insights Dashboard ] ======> Municipal Councils / Local Businesses / Elders |
+|                                                                                         |
++-----------------------------------------------------------------------------------------+
+```
+
+---
+
+## 3. Civic Value: Solving the Municipal "ROI Dilemma"
+
+When regional councils invest public tourism funds in traditional roadside signage or print pamphlets, measuring economic return is impossible. 
+
+Yonda provides municipal economic development officers with rigorous, defensible telemetry:
+
+---
+
+## 4. Local Business Footfall Attribution
+
+For independent bakeries, artisanal craft shops, farm gates, and historic pubs:
+- **Approach Story Trigger**: A 5 km approach story introduces the business's heritage (e.g. 160-year-old sourdough starter).
+- **Hours & Availability Callout**: Informs drivers of fresh morning baking or weekend cellar door hours.
+- **Anonymous Footfall Count**: Quantifies customer arrivals within 45 minutes of the audio trigger, proving direct marketing value without intrusive tracking.

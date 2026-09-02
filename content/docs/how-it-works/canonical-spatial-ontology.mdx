@@ -1,0 +1,63 @@
+---
+title: "Canonical Global Spatial & Entity Ontology"
+description: "Category: ONTOLOGY & TAXONOMY | Ref: YONDA-ONTO-007 | Version: v2.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Canonical Global Spatial & Entity Ontology
+
+> **Category:** `ONTOLOGY & TAXONOMY` | **Ref:** `YONDA-ONTO-007` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Standardized global terminology for spatial partitions, trigger boundaries, trajectory cones, governance authorities, and cultural custodian roles across the Yonda ecosystem.
+
+| :--- | :--- |
+| **Core Spatial Entities** | `5 Primitives` | Universal spatial entities replacing country-specific geographic terms. |
+| **Governance Roles** | `4 Archetypes` | Civic authorities, traditional elders, trail partners, and community contributors. |
+| **Geohash Resolution** | `Level 6 / 7` | Standard spatial partition granularity for edge index lookups. |
+| **Cultural Sovereignty** | `ICIP Built-In` | Indigenous Cultural & Intellectual Property governance enforced in data models. |
+
+---
+
+## 1. Universal Global Ontology Mandate
+
+To ensure universal portability across all continents (North America, Europe, Asia-Pacific, Latin America, Africa), all schemas, APIs, agent instructions, and database columns across Yonda strictly adhere to a canonical global spatial ontology.
+
+#### DRAFT SPATIAL ENTITY HIERARCHY [ONTO.GLOBAL]
+```text
++-----------------------------------------------------------------------------------------+
+|                                DRAFT SPATIAL TAXONOMY                               |
++-----------------------------------------------------------------------------------------+
+|                                                                                         |
+|  [ SPATIAL PARTITION ]      Geohash Level 6 / 7 bounded geographic sector               |
+|            |                                                                            |
+|            v                                                                            |
+|  [ TRAJECTORY CORRIDOR ]    30-50 km projected forward cone based on vehicle velocity   |
+|            |                                                                            |
+|            v                                                                            |
+|  [ WAYPOINT / POI ]         Point of interest anchor (geometry(Point, 4326))            |
+|            |                                                                            |
+|            v                                                                            |
+|  [ TRIGGER ZONE ]           Geofence boundary (150m-500m radius or custom polygon)     |
+|            |                                                                            |
+|            v                                                                            |
+|  [ JOURNEY LOOP ]           Ordered sequence of waypoints forming a thematic trail       |
+|                                                                                         |
++-----------------------------------------------------------------------------------------+
+```
+
+---
+
+## 2. Spatial Entities Defined
+
+---
+
+## 3. Generic Governance Roles
+
+1. **Municipal / Civic Authority**: Generic county council, prefecture, municipal government, or regional tourism board managing public roadside heritage.
+2. **First Nations / Indigenous Cultural Custodians**: Traditional owner councils, sovereign tribal knowledge keepers, and elders exercising editorial and ICIP veto authority.
+3. **Commercial Trail Partner**: Local businesses, artisanal bakeries, wineries, and eco-lodges curating verified stops.
+4. **Community Contributor**: Independent historians, travel journalists, and local residents submitting grassroots oral lore.

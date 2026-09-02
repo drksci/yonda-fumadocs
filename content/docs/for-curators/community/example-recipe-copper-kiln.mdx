@@ -1,0 +1,71 @@
+---
+title: "Content Recipe: The 1870 Copper Kiln"
+description: "Category: COMMUNITY WIKI | Ref: WIKI-004 | Version: v1.1.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Content Recipe: The 1870 Copper Kiln
+
+> **Category:** `COMMUNITY WIKI` | **Ref:** `WIKI-004` | **Version:** `v1.1.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** A complete breakdown of a submitted Story-Loom package, demonstrating how raw historical ingredients are mapped to geospatial engine layers.
+
+| :--- | :--- |
+| **Target Geohash** | `r1r02` | Bounding grid covering the physical ruins on Highway B82. |
+| **Base Biome** | `Scrubland` | Audio-Loom will underlay dry wind and distant crows. |
+
+### The Raw Ingredients
+
+When regional historians submit a story to the Yonda Wiki, they don't submit a finished MP3. They submit a **Content Package**—a structured recipe that the engine will procedurally assemble based on the passenger's speed and context.
+
+Here is the exact anatomy of the "1870 Copper Kiln" package:
+
+#### STORY-LOOM CONTENT PACKAGE MANIFEST [RECIPE.DATA]
+```text
+{
+  "entity_id": "poi_copper_kiln_1870",
+  "coordinates": [[restricted location]],
+  "trigger_radius_meters": 1200,
+  "custodian_verification": "Regional Heritage Council",
+  "narrator_voice": "en-AU-wavenet-d",
+  "acoustic_motif": "solo_cello_desolate"
+}
+```
+
+### Layer 0: The Glance
+
+**Trigger Condition:** Vehicle speed > 90 km/h. Tension = Low.
+**Duration:** 18 seconds.
+
+> *"If you look out to the left, that lonely stone chimney standing in the sheep paddock is the last remnant of an 1870 copper kiln. Three hundred miners once lived right where you are driving, but when the ore ran out, the town vanished entirely."*
+
+*(Audio gracefully fades back into the ambient Scrubland biome).*
+
+### Layer 1: The Chronicle
+
+**Trigger Condition:** Vehicle speed < 90 km/h, OR tension carries over from previous waypoint.
+**Duration:** 90 seconds.
+
+> *"That chimney on your left is all that remains of a brutal copper boom. In 1870, this empty paddock was a roaring industrial camp of three hundred Cornish miners. They hauled timber from thirty miles away just to keep the kilns burning at a thousand degrees. But it was a fragile existence. In the winter of 1884, the copper veins pinched out. Within two weeks, the miners packed their wagons and left. They took the roofs, the walls, and the timber, leaving only the stone chimney standing against the wind..."*
+
+*(Acoustic motif 'solo_cello_desolate' plays. Narrative hook triggers...)*
+
+> *"...You have to wonder, looking at how barren this land is, how they even fed three hundred men out here."*
+
+### Layer 2: The Archive (Deep Dive)
+
+**Trigger Condition:** Passenger explicitly interacts via steering wheel ("Double Tap Next") during the L1 narrative hook.
+**Duration:** 4 minutes.
+
+*(The system loads the forensic archive data, pulling directly from digitized pioneer diary entries regarding the starvation winter of 1883, the logistics of horse-drawn flour drays, and the exact caloric diets of Cornish miners).*
+
+### Layer 3: Generative 'Shower Thoughts'
+
+**Trigger Condition:** Passenger is stuck in traffic near the geofence. System identifies high dwell time and queries the Local LLM RAG engine with the OSM tag `ruins=chimney`.
+
+**Synthesized Output:** 
+> *"Given the structural integrity of that 150-year-old masonry, it's wild to think that chimney has survived thousands of storms and floods, purely because Victorian-era engineers over-indexed on mortar strength for industrial heat. Modern houses down the road would wash away first."*

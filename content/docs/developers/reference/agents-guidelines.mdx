@@ -1,0 +1,77 @@
+---
+title: "AGENTS.md — Yonda Ecosystem Agent Guidelines"
+description: "Architectural directives, coding guidelines, licensing constraints, design token workflows, and canonical ontology rules for AI coding agents operating across the Yonda (yonda.wiki"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# AGENTS.md — Yonda Ecosystem Agent Guidelines
+
+> Architectural directives, coding guidelines, licensing constraints, design token workflows, and canonical ontology rules for AI coding agents operating across the **Yonda** (`yonda.wiki` / `yonda.fm`) ecosystem.
+
+## 2. Multi-Repository Map
+
+```
+yonda/
+├── packages/design-tokens/ # W3C-standard JSON design tokens & paper/dot-matrix themes
+├── yonda-static/           # Nextra 4 + Next.js 15 static docs and marketing portal (Vercel)
+├── yonda-cms/              # Directus Headless CMS + PostGIS / PostgreSQL database
+├── yonda-api/              # Firebase Cloud Functions (Geohashing, LLM synthesizers, OSM scraper)
+└── yonda-app/              # Flutter cross-platform mobile client (iOS, Android, CarPlay)
+```
+
+---
+
+## 3. Canonical Global Spatial & Entity Ontology
+
+Agents must strictly use universal global terminology across all code, schemas, and documentation (see `/docs/ontology`):
+
+1. **Spatial Entities**: `Waypoint / POI`, `Trigger Zone`, `Trajectory Corridor` (30–50 km projected forward cone), `Spatial Partition` (Geohash prefix), `Journey Loop`.
+2. **Generic Governance Roles**:
+   - `Municipal / Civic Authority` (generic county, municipal council, prefecture, city body).
+   - `First Nations / Indigenous Cultural Custodians` (sovereign tribal councils, traditional knowledge keepers with editorial ICIP authority).
+   - `Commercial Trail Partner` (local businesses, wineries, heritage stops).
+   - `Community Contributor` (independent historians, travellers).
+3. **Semantic Feature Names**: Never name features or prompts after external shows; use semantic names (`Audio-Loom Multi-Track Engine`, `Dynamic Soundscape Synthesizer`, `Ambient Spatial Narrative`).
+
+---
+
+## 4. Engineering and Architecture Rules
+
+### `packages/design-tokens`
+- Maintain single source of truth in `packages/design-tokens/src/tokens.json`.
+- Run `node scripts/build-tokens.mjs` (`npm run build:tokens`) to cascade into CSS (`tokens.css`), Flutter Dart (`yonda_tokens.dart`), Directus (`theme/tokens.json`), and API TypeScript types.
+
+### `yonda-static`
+- Use **Nextra 4** with App Router and Next.js 15.
+- Maintain strict route precedence: static Nextra pages (`/`, `/about`, `/join`, `/guide`, `/docs/*`, `/privacy`, `/terms`) take priority; `/w/*` and `/api/v1/*` fall through via rewrites.
+- Ensure all pages include Schema.org JSON-LD for LLM discoverability (GEO) and search indexing.
+
+### `yonda-cms`
+- Directus schema migrations must preserve PostGIS spatial geometries (`Point` & `Polygon`, SRID 4326).
+- Respect multi-tenant row-level access control (`tenant_id`). Never bypass tenant isolation in API queries.
+
+### `yonda-api`
+- Endpoints must return standard `Cache-Control` headers (`public, s-maxage=600, stale-while-revalidate=1200`).
+- Spatial bounding queries must use geohashes (`ngeohash`) for low-latency target retrieval.
+- Soundscape synthesis must produce multi-track Audio-Loom payloads (vocal track + ambient biome loop + timestamped FX markers).
+
+### `yonda-app`
+- Flutter code must adhere to battery-safe background geolocation practices.
+- Implement **preemptive bounding-box caching** (fetching 30-50 km along trajectory) to maintain continuity target across cellular dead-zones.
+- Default to on-device TTS (`flutter_tts`) whenever network latency exceeds 250ms or in offline mode.
+
+---
+
+## 5. Available Agent Skills (`.agents/skills/`)
+
+The workspace includes installed product and engineering skills from `assimovt/productskills` and `phuryn/pm-skills`:
+- `prd-writing`: Draft structured, developer-ready specifications (800-1200 words max, evidence-backed).
+- `problem-validation`: Stress test user pains and assumptions.
+- `competitor-analysis`: Strategic positioning against Autio, GuideAlong, VoiceMap, Roadtrippers, WikiCamps.
+- `feature-prioritization`: RICE / MoSCoW filtering.
+- `intended-vs-implemented`: Audit code against documented specifications.
+- `shipping-artifacts`: Ensure complete architectural documentation before releases.

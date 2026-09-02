@@ -1,0 +1,86 @@
+---
+title: "🗺️ Project Vision & PRD: Yonda"
+description: "Formerly Project Yonda | Now Expanded to Global / i18n Markets"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# 🗺️ Project Vision & PRD: Yonda
+
+**Formerly Project Yonda | Now Expanded to Global / i18n Markets**
+
+## 🏛️ Strategic Alignment & Global Expansion
+Yonda is engineered to scale internationally, adhering to these global pillars:
+*   **Cultural Custodianship First:** Prioritizing authentic storytelling curated by verified local entities, whether they are Australian Land Councils, European historical societies, or Japanese municipal prefectures.
+*   **Global i18n Translation:** Real-time audio localization. When the AI synthesizes content, it checks the smartphone's OS language settings and streams a localized, native ElevenLabs voice model in German, Japanese, English, etc.
+*   **Accessible Tourism:** Implementing universal design standards, including synced WebVTT subtitles rendered dynamically over active map interfaces.
+*   **Digital Sustainability:** A "leave no trace" digital overlay replacing physical signage with immersive narratives globally.
+
+---
+
+## 👥 User Personas
+
+### 1. The Global Listener (Hiro, 34)
+*   **Profile:** International Free-Independent Traveller exploring foreign countries. Seeks deep local context without the friction of stopping to read historical signs.
+*   **Needs:** Hands-free operation, native language translation, offline reliability in remote zones (where global roaming fails).
+
+### 2. The Institutional Curator (Uncle Sharon, 56)
+*   **Profile:** Indigenous Land Council Officer or Local Historian.
+*   **Needs:** Secure, multi-tenant portal to manage sensitive cultural data with strict "Draft -> Review -> Publish" workflows.
+
+---
+
+## 🚀 The Three Mandates (Core Architecture)
+
+### 1. Zero-UI Handoffs & The Invisible Passenger
+The system must never interrupt the user with a navigational voice prompt. Traversal between narrative depth layers happens via native acoustic handoffs.
+*   **Speed Optimization:** High velocities (>100 km/h) restrict narratives to quick, snappy driving hooks. Slow speeds unlock long-form, descriptive documentary audio-style productions.
+*   **Passive VAD Listener:** The app uses on-device voice processing to capture passenger queries ("What happened at that bridge?") and injects conversational LLM responses directly into the audio loom.
+
+### 2. Deterministic Offline Survival (Edge Caching)
+Global travel implies catastrophic cellular dead-zones. A streaming architecture is unacceptable.
+*   **Predictive 50km Cone:** By analyzing the vector of travel, the client projects a 50km Trajectory Cone and aggressively caches SQLite packages containing Geohash parameters, the DAG narrative graph, and compressed opus audio files while still in 5G.
+*   **Tech Downgrade:** If cellular drops entirely, the system routes pre-cached text through on-device LLMs (Gemma 2) and native built-in hardware TTS with zero latency.
+
+### 3. Spatial Intelligence (Geohash Earth Engine)
+Replacing brittle polygons with a Level-7 Geohash grid (153m x 153m). A bi-weekly GCP Cloud Function ingests 10m Sentinel-2 satellite data, analyzing vegetation indices and rasterizing the physical world into acoustic codes sent to the Vercel Edge Cache.
+
+---
+
+## 🎼 The Story-Loom Engine (DAG Navigation)
+Content is authored into a Directed Acyclic Graph (DAG) navigated via spatial telemetry and CarPlay AVRCP controls:
+*   **Layer 0 (Glance):** Root node. 15-20 seconds. Factual and punchy for high-speed transit.
+*   **Layer 1 (Chronicle):** The default documentary path (~2 minutes).
+*   **Layer 2 (Archive):** Deep-dive leaf nodes (diaries, engineering specs) triggered by steering wheel input.
+*   **Layer 3 (Cognition):** Synthetic LLM nodes generating contextual "shower thoughts" by scraping local OpenStreetMap tags (e.g. `ruins=chimney`).
+
+### Content Recipe Example: The 1870 Copper Kiln
+*   **Target Geohash:** `r1r02`
+*   **Base Biome:** Scrubland
+*   **L0:** "That lonely stone chimney... last remnant of an 1870 copper kiln."
+*   **L1:** "In 1870, this empty paddock was a roaring industrial camp..."
+*   **L2:** Forensic archive data from pioneer diaries.
+*   **L3:** "Given the structural integrity of that 150-year-old masonry..."
+
+---
+
+## 🎨 UI/UX Mockups (editorial documentation x place-aware audio)
+The web platform operates on a pristine, strict *editorial documentation* Material 3 visual identity. The Mobile/CarPlay endpoints utilize the immersive *place-aware audio* design system.
+
+![Home Screen (place-aware audio)](/Users/blake/.gemini/antigravity/brain/3beca8f6-0969-4dd7-b4e4-67bde5f539bc/mockup_home.png)
+
+![Story Player (place-aware audio)](/Users/blake/.gemini/antigravity/brain/3beca8f6-0969-4dd7-b4e4-67bde5f539bc/mockup_player.png)
+
+![Explorer Map (place-aware audio)](/Users/blake/.gemini/antigravity/brain/3beca8f6-0969-4dd7-b4e4-67bde5f539bc/mockup_map.png)
+
+![Curator Portal (place-aware audio)](/Users/blake/.gemini/antigravity/brain/3beca8f6-0969-4dd7-b4e4-67bde5f539bc/mockup_portal.png)
+
+---
+
+## 🏗️ Deployment & Tech Stack
+*   **Frontend Layer:** Next.js Web App (Vercel) + Flutter Mobile Shell (for CarPlay/Android Auto integration).
+*   **Data Engine Layer:** Directus Headless CMS. Handles the multi-tenant database, zero-code auth, and GeoJSON fields.
+*   **Storage Layer:** SQLite (Local DB for preemptive caching), Vercel Blob, PostgreSQL Add-on.

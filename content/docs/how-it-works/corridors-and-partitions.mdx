@@ -1,0 +1,58 @@
+---
+title: "Regional Corridor Simulations & Town Economic Models"
+description: "Category: CORRIDOR SIMULATION & TOWN MODELS | Ref: YONDA-SIM-003 | Version: v2.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Regional Corridor Simulations & Town Economic Models
+
+> **Category:** `CORRIDOR SIMULATION & TOWN MODELS` | **Ref:** `YONDA-SIM-003` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Simulation models across six representative regional corridor towns: population scales, traffic census approach volumes, bypass geometry offsets, economic leakage rates, and projected visitor capture.
+
+| :--- | :--- |
+| **Town Scale Range** | `240 - 6,800` | Representative spectrum of regional settlement populations modelled. |
+| **Bypass Distance Offset** | `1.2 - 6.5 km` | Physical displacement of town centers from primary arterial highway bypasses. |
+| **Economic Leakage Rate** | `68% - 89%` | Percentage of passing vehicle expenditure currently bypassing town limits. |
+| **Projected Annual Capture** | `$180k - $940k` | Modelled incremental retail and hospitality injection per simulated town. |
+
+---
+
+## 1. The Six Archetypal Corridor Towns
+
+To validate Yonda's economic impact across varied geographies, six distinct town archetypes were modelled using real-world traffic census and census demographic distributions:
+
+---
+
+## 2. Spatial Trigger Timing vs Bypass Offsets
+
+When a driver travels at 100 km/h, they cover **1.67 km per minute** (approx. 27.8 meters per second). 
+
+If a storytelling waypoint only triggers *at* the highway exit, the driver has less than 4 seconds to decide to take the turn-off, resulting in a near-zero turn-in rate.
+
+#### FORWARD SPATIAL TRIGGER TIMING // TRAVEL VELOCITY [GEO.TIMING]
+```text
++-----------------------------------------------------------------------------------------+
+|                              SPATIAL TRIGGER TIMING AT 100 KM/H                         |
++-----------------------------------------------------------------------------------------+
+|                                                                                         |
+|  [ -8.0 km // 4.8 min out ]  Trigger: Introduction & Historical Conflict (Teaser)       |
+|                                                                                         |
+|  [ -4.5 km // 2.7 min out ]  Trigger: Core Narrative Climax & Oral Lore (Audio-Loom)    |
+|                                                                                         |
+|  [ -1.8 km // 1.1 min out ]  Trigger: Resolution & Curated Main Street Invitation       |
+|                              "Turn off in 1.5 km for the heritage stone bakery..."      |
+|                                                                                         |
+|  [  0.0 km // Junction ]     Driver effortlessly turns onto bypass ramp with full       |
+|                              context, curiosity, and intention.                         |
+|                                                                                         |
++-----------------------------------------------------------------------------------------+
+```
+
+---
+
+## 3. Town Simulation Results: Annual Economic Injection

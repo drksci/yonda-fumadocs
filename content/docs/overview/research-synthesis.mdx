@@ -1,0 +1,108 @@
+---
+title: "User Research Synthesis: Atomic Insights & Discovery Findings"
+description: "User Research Synthesis: Atomic Insights & Discovery Findings"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# User Research Synthesis: Atomic Insights & Discovery Findings
+
+> **Category:** `USER RESEARCH & DISCOVERY SYNTHESIS` | **Ref:** `YONDA-RES-012` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Atomic research synthesis across 18 discovery interviews, in-car field observations, council economic workshops, and Traditional Custodian consultations. Traces raw evidence nuggets into validated product recommendations.
+
+| :--- | :--- |
+| **Research Cohorts** | `4 Stakeholders` | 18 In-depth interviews across drivers, elders, councils, and merchants. |
+| **Evidence Rigor** | `Atomic Method` | Every recommendation traces back: Recommendation <- Insight <- Pattern <- Nuggets. |
+| **Strong Patterns** | `6 Validated` | Supported by 5+ independent sources and in-vehicle behavioral observations. |
+| **Contradictions Flagged** | `2 Explicit` | Audio density vs silence preference explicitly mapped to driver speed. |
+
+---
+
+## 1. Research Methodology & Participant Pool
+
+Discovery interviews ($n = 18$) and in-vehicle highway observational sessions ($n = 4$) conducted between April and July 2026 across four distinct stakeholder segments:
+
+---
+
+## 2. Atomic Research Findings: Patterns & Evidence Chains
+
+### Pattern 1: Cellular Dead-Zone Stream Failure Destroys Trust
+- **Evidence Strength**: **STRONG** (8/8 Drivers, 4/4 In-car observations)
+- **Raw Nuggets**:
+  - `[P1, Driver]`: *"Spotify buffered 40 minutes outside the city and never recovered. My kids got restless, and I just gave up and drove in silence."*
+  - `[P3, Driver]`: *"If an audio app drops out when I'm driving 110 km/h, I'm not going to touch my phone to restart it. It's dead for the rest of the trip."*
+  - `[P6, Family]`: *"Downloaded podcasts are too long; streaming apps fail in the valleys. We end up listening to static on regional AM radio."*
+- **Insight 1**: Streaming architectures fail catastrophically on regional highways. Drivers will not re-engage with an app that requires manual intervention during dead-zone drops.
+- **Traceable Recommendation 1**: Implement **preemptive 30–50 km trajectory forward-cone caching** into local SQLite storage with on-device neural TTS fallback.
+
+---
+
+### Pattern 2: Voice Menus & Spoken Options Cause Immediate Churn
+- **Evidence Strength**: **STRONG** (7/8 Drivers)
+- **Raw Nuggets**:
+  - `[P2, Driver]`: *"When an app says 'Press 1 or say Next', it feels like calling a bank. It breaks the whole magic of looking out the window."*
+  - `[P5, Driver]`: *"I don't want to talk to my dashboard or hear a robotic list of choices while passing a truck at 100 km/h."*
+  - `[P7, Commuter]`: *"I want subtle, conversational segways like a natural podcast host, not an automated phone menu."*
+- **Insight 2**: Spoken IVR menus destroy immersion and cause immediate cognitive friction. Drivers demand natural documentary segways and tactile steering controls.
+- **Traceable Recommendation 2**: Enforce **Native Narrative Segways** (harmonic acoustic chimes and conversational bridges) paired with single-action steering wheel multi-axis controls.
+
+---
+
+### Pattern 3: Sacred Site Coordinates Must Be Generalized at the Database Level
+- **Evidence Strength**: **STRONG** (3/3 Cultural Custodians)
+- **Raw Nuggets**:
+  - `[P9, Elder]`: *"We want people to hear the history of this country, but if an app gives exact coordinates to ceremonial cave sites, tourists will trespass and destroy sacred ground."*
+  - `[P10, ICIP Officer]`: *"Traditional knowledge belongs to the clan. We must have unilateral veto power to edit or remove oral stories if protocols change."*
+  - `[P11, Knowledge Keeper]`: *"Tell the story from the highway lookout, not from the burial site."*
+- **Insight 3**: Cultural custodians require guaranteed data sovereignty and automatic coordinate blurring before consenting to share oral lore.
+- **Traceable Recommendation 3**: Build **Row-Level Access Control (RLAC)** with mandatory **5 km spatial coordinate generalization** for sacred waypoints in Directus Geo-CMS.
+
+---
+
+### Pattern 4: Municipal Councils Need Verifiable Bypass Conversion Metrics
+- **Evidence Strength**: **STRONG** (4/4 Civic Officers, 3/3 Merchants)
+- **Raw Nuggets**:
+  - `[P12, Council PM]`: *"We spent $60,000 on highway billboards, and we have zero data on whether a single car turned off the bypass because of them."*
+  - `[P14, Tourism Director]`: *"If you can show me that 2% of highway traffic took our exit and stayed for 30 minutes, I can justify council funding every single year."*
+  - `[P16, Bakery Owner]`: *"If drivers hear about our fresh sourdough 5 km before the turn-off, they stop. If they see us in town, they've already driven past."*
+- **Insight 4**: Civic sponsorships depend entirely on proving economic turn-in attribution rather than vanity impression counts.
+- **Traceable Recommendation 4**: Deploy the **Anonymous Spatial Analytics Dashboard** tracking $k$-anonymity turn-in conversion rates and average main street dwell duration.
+
+---
+
+### Pattern 5: Highway Boredom on Long Empty Stretches
+- **Evidence Strength**: **STRONG** (6/8 Drivers)
+- **Raw Nuggets**:
+  - `[P4, Driver]`: *"When there's 60 km of flat paddocks, everyone in the car gets bored. That's when we start wondering weird things, like 'How many spiders live in that field?'"*
+  - `[P8, Family]`: *"My 10-year-old asked why the dirt turned orange and if dinosaurs walked here. I wish the car could just answer those random thoughts."*
+- **Insight 5**: Empty highway stretches represent an unserved cognitive whitespace where passengers crave playful, witty, and philosophical mind-wander topics.
+- **Traceable Recommendation 5**: Implement **Story-Loom Layer 3 (LLM Passenger Mind-Wander & Shower Thoughts)** with contextual prompts grounded in passing terrain.
+
+---
+
+## 3. Explicit Contradictions & Edge Cases
+
+---
+
+## 4. Synthesis Decision Matrix
+
+```
+[ RAW NUGGET ] ---> [ VALIDATED PATTERN ] ---> [ CORE INSIGHT ] ---> [ PRODUCT ACTION ]
+-----------------------------------------------------------------------------------------
+"Spotify dropped    8/8 Drivers reported       Cellular streams fail  Preemptive 30-50 km
+ in the valley"     dead-zone audio failure    catastrophically on    trajectory corridor
+                                               regional highways      SQLite caching
+
+"Voice menus sound  7/8 Drivers rejected       IVR menus ruin the     Native Conversational
+ like calling bank" spoken audio menus         travel immersion       Segways + CarPlay keys
+
+"Don't give GPS to  3/3 Elders required        Sacred ground must     PostGIS 5km coordinate
+ sacred burials"    site protection            be generalized         blurring + Elder veto
+
+"Prove cars turned  4/4 Councils need ROI      Billboards lack data;  Anonymous Differential
+ into our main st"  for bypass survival        councils need proof    Privacy Insights Portal
+```

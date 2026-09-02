@@ -1,0 +1,24 @@
+---
+title: "Apple CarPlay & Android Auto Integration"
+description: "Category: APP | Ref: YONDA-CARPLAY | Version: v3.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Apple CarPlay & Android Auto Integration
+
+> **Category:** `APP` | **Ref:** `YONDA-CARPLAY` | **Version:** `v3.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Yonda provides a driver-safe, minimalist audio console for vehicle dashboards.
+
+---
+
+## Architecture
+
+- Utilizes `flutter_carplay` template handlers.
+- Primary vehicle map displays regular navigation (Apple Maps / Google Maps).
+- Yonda renders as the primary background audio session and overlay banner on geofence encounters.
+- Driver controls are restricted to simple large touch targets: Play/Pause, Next Story, and Theme Toggle.

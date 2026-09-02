@@ -1,0 +1,117 @@
+---
+title: "Flutter Cross-Platform Client & CarPlay / Android Auto Engine"
+description: "Flutter Cross-Platform Client & CarPlay / Android Auto Engine"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Flutter Cross-Platform Client & CarPlay / Android Auto Engine
+
+> **Category:** `MOBILE CLIENT & AUTOMOTIVE ENGINE` | **Ref:** `YONDA-APP-003` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+**Executive Summary:** Technical specification for the Flutter client engine, native CarPlay CPTemplate / Android Auto Car App architecture, battery-optimized background GPS telemetry, preemptive 30-50 km trajectory vector math, and local SQLite offline persistence.
+
+| :--- | :--- |
+| **Background GPS Drain** | `< 3.8% / hr` | Hardware-efficient background geolocation lifecycle on iOS and Android. |
+| **Geofence Breach Latency** | `< 45 ms` | Sub-50ms latency from GPS coordinate boundary trigger to audio play. |
+| **Trajectory Cone Radius** | `30 - 50 km` | Projected forward corridor downloaded into local SQLite storage. |
+| **On-Device TTS Fallback** | `< 180 ms` | Zero-network latency voice synthesis fallback when cellular drops to 0 bars. |
+
+---
+
+## 1. Client Subsystem Topology
+
+The mobile client is built on **Flutter 3.x (Dart)** to maximize code sharing between mobile handsets and automotive infotainment screens while retaining direct access to low-level hardware GPS interrupts.
+
+#### FLUTTER CLIENT SUBSYSTEM DATA PIPELINE [APP.TOPOLOGY]
+```text
++-----------------------------------------------------------------------------------------+
+|                                FLUTTER CLIENT SUBSYSTEMS                                |
++-----------------------------------------------------------------------------------------+
+|                                                                                         |
+|  [ Geolocation Core ]     -----> [ Trajectory Cone Engine ] (Heading + Speed Vector)    |
+|         |                                      |                                        |
+|         v                                      v                                        |
+|  [ Geofence Manager ]     -----> [ Preemptive Corridors ] (30-50 km Ahead of Vector)    |
+|         |                                      |                                        |
+|         v                                      v                                        |
+|  [ Polygon Intersect ]    -----> [ Local SQLite Storage ] (Encrypted Story Bundles)     |
+|         |                                      |                                        |
+|         v                                      v                                        |
+|  [ Audio-Loom Engine ]    -----> [ Multi-Track Player ] (Voice + Biome Loops + FX)      |
+|                                                |                                        |
+|                                                v                                        |
+|                                   [ Apple CarPlay / Android Auto ]                      |
+|                                                                                         |
++-----------------------------------------------------------------------------------------+
+```
+
+---
+
+## 2. Automotive Display Compliance & Distraction Mitigation
+
+To satisfy strict global automotive safety regulations (e.g., Apple CarPlay MFi and Android Auto Car App Quality Guidelines), Yonda enforces strict interface constraints:
+
+- **No Visual Text Scrolling**: Narration scripts are never rendered as long text blocks on vehicle screens while the vehicle is in motion (> 5 km/h).
+- **Native Template Architecture**: Built using `CPTemplateApplicationSceneDelegate` and `CPListTemplate` on iOS, and `Screen` / `Template` primitives on Android Auto.
+- **Physical Rotary & Steering Controls**: Seamless integration with physical steering wheel volume knobs, play/pause switches, and rotary dial encoders.
+
+---
+
+## 3. Preemptive Trajectory Caching Vector Mathematics
+
+When a vehicle travels at highway speeds ($v \ge 50\text{ km/h}$), the client projects a forward cone defined by:
+
+$$\vec{P}_{\text{ahead}} = \vec{P}_{\text{current}} + \Delta d \cdot \begin{bmatrix} \cos(\theta) \\ \sin(\theta) \end{bmatrix}$$
+
+Where $\theta$ is the vehicle heading angle and $\Delta d \in [30\text{ km}, 50\text{ km}]$.
+
+```dart
+// Preemptive Trajectory Caching (lib/services/trajectory_engine.dart)
+class TrajectoryEngine {
+  static const double kDefaultCorridorKm = 40.0;
+  static const double kConeSpreadAngleDeg = 35.0;
+
+  Future<void> evaluateForwardCorridor({
+    required LatLng position,
+    required double headingDegrees,
+    required double speedKmh,
+  }) async {
+    if (speedKmh < 30.0) return; // Skip stationary or pedestrian speeds
+
+    final BoundingBox forwardCone = GeoMath.computeForwardCone(
+      origin: position,
+      heading: headingDegrees,
+      distanceKm: kDefaultCorridorKm,
+      spreadAngleDeg: kConeSpreadAngleDeg,
+    );
+
+    // Synchronize upcoming waypoints and Audio-Loom assets into local SQLite
+    await OfflineDatabase.syncBoundingBox(forwardCone);
+  }
+}
+```
+
+---
+
+## 4. Local SQLite Persistence Schema
+
+```sql
+CREATE TABLE local_waypoints (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    trigger_radius_meters INTEGER NOT NULL,
+    vocal_audio_blob BLOB,
+    biome_loop_id TEXT NOT NULL,
+    fx_markers_json TEXT,
+    cached_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+);
+
+CREATE INDEX idx_local_coords ON local_waypoints(latitude, longitude);
+```

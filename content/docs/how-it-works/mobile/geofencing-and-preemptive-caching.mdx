@@ -1,0 +1,34 @@
+---
+title: "Geofencing & Preemptive Caching"
+description: "Category: APP | Ref: YONDA-GEOFENCING | Version: v3.0.0 | Status: DRAFT | Author: Blake Carter"
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# Geofencing & Preemptive Caching
+
+> **Category:** `APP` | **Ref:** `YONDA-GEOFENCING` | **Version:** `v3.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+
+## Bounding-Box Preemptive Caching Strategy
+
+To survive rural blackspots where cellular coverage drops, `yonda-app` does not query stories point-by-point.
+
+```
+┌────────────────────────────────────────────────────────┐
+│ Current GPS Grid                                       │
+│                                                        │
+│ [POI 1: Loaded]           [POI 2: Cached]              │
+│       ▲                         ▲                      │
+│       │                         │                      │
+│ 🚗 Vehicle ────────► Direction of Travel               │
+│       │                                                │
+│ [POI 3: Cached]           [POI 4: Pre-fetching...]     │
+└────────────────────────────────────────────────────────┘
+```
+
+1. **Velocity & Heading Projection**: Predicts the next 30-50 km travel corridor.
+2. **Batch Fetch**: Downloads all POI metadata and lightweight text into local SQLite/Isar database.
+3. **Audio Pre-fetch**: Downloads upcoming ElevenLabs MP3 voice chunks before cellular connectivity drops below 2G speeds.

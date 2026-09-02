@@ -1,0 +1,33 @@
+---
+title: "AI Narrative Synthesis Engine"
+description: "Yonda uses modern Large Language Models and speech synthesis backends to automatically process, enrich, and narrate points of interest and regional cultural trails."
+status: draft
+source: v1-working-archive
+lastReviewed: 2026-09-02
+---
+
+> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+
+# AI Narrative Synthesis Engine
+
+Yonda uses modern Large Language Models and speech synthesis backends to automatically process, enrich, and narrate points of interest and regional cultural trails.
+
+## Audio-Loom Prompts
+
+Yonda synthesizes immersive multi-track narrative scripts:
+
+```text
+System Prompt:
+You are a master audio documentary narrator. Write atmospheric driving stories tied to GPS coordinates.
+
+Parameters:
+- Speed: 105 km/h
+- Themes: History, Local Lore
+- Audience: Mature
+```
+
+## Automated Ingestion Pipeline
+
+1. **OSM Scraper**: Queries OpenStreetMap Overpass API for amenities including bakery, pub, lookout, and historic markers.
+2. **LLM Synthesis**: Produces 30 to 45 second driving-friendly scripts from public domain historical archives.
+3. **Curator Review**: Places drafts in Directus marked with source ai_generated for community and elder approval.
