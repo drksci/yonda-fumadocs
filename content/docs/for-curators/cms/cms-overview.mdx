@@ -6,11 +6,11 @@ source: v1-working-archive
 lastReviewed: 2026-09-02
 ---
 
-> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+&gt; **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
 
 # Directus Headless Geo-CMS & PostGIS Spatial DB
 
-> **Category:** `GEO-CMS & DATABASE SPECIFICATION` | **Ref:** `YONDA-CMS-SPEC-004` | **Version:** `v1.1.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+&gt; **Category:** `GEO-CMS & DATABASE SPECIFICATION` | **Ref:** `YONDA-CMS-SPEC-004` | **Version:** `v1.1.0` | **Status:** `DRAFT` | **Author:** Blake Carter
 
 **Executive Summary:** Data model, PostGIS SRID 4326 spatial indexing, multi-tenant row-level access control (RLAC), and self-sovereign Indigenous cultural approval workflows in Directus.
 
@@ -18,17 +18,17 @@ lastReviewed: 2026-09-02
 |                                DIRECTUS GEO-CMS DATA ENGINE                             |
 +-----------------------------------------------------------------------------------------+
 |                                                                                         |
-|  [ Directus REST / GraphQL API ] <=====> [ Multi-Tenant RLAC Security Layer ]           |
+|  [ Directus REST / GraphQL API ] &lt;=====&gt; [ Multi-Tenant RLAC Security Layer ]           |
 |                                                     |                                   |
 |                                                     v                                   |
 |  [ PostgreSQL 16 + PostGIS Engine ]                                                     |
-|  - Table: waypoints          -> (geometry(Point, 4326), geohash, tenant_id)             |
-|  - Table: trigger_zones      -> (geometry(Polygon, 4326), radius_meters)                |
-|  - Table: audio_narratives   -> (vocal_track_url, ambient_biome_id, duration_seconds)   |
-|  - Table: cultural_reviews   -> (elder_council_id, icip_signed, is_secret_site)         |
+|  - Table: waypoints          -&gt; (geometry(Point, 4326), geohash, tenant_id)             |
+|  - Table: trigger_zones      -&gt; (geometry(Polygon, 4326), radius_meters)                |
+|  - Table: audio_narratives   -&gt; (vocal_track_url, ambient_biome_id, duration_seconds)   |
+|  - Table: cultural_reviews   -&gt; (elder_council_id, icip_signed, is_secret_site)         |
 |                                                     |                                   |
 |                                                     v                                   |
-|  [ GIST Spatial Indexing ]   -----> low-latency target Bounding Box & ST_DWithin Queries   |
+|  [ GIST Spatial Indexing ]   -----&gt; low-latency target Bounding Box & ST_DWithin Queries   |
 |                                                                                         |
 +-----------------------------------------------------------------------------------------+
 ```

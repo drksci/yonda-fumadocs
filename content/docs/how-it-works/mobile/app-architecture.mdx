@@ -6,19 +6,19 @@ source: v1-working-archive
 lastReviewed: 2026-09-02
 ---
 
-> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+&gt; **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
 
 # Flutter Cross-Platform Client & CarPlay / Android Auto Engine
 
-> **Category:** `MOBILE CLIENT & AUTOMOTIVE ENGINE` | **Ref:** `YONDA-APP-003` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+&gt; **Category:** `MOBILE CLIENT & AUTOMOTIVE ENGINE` | **Ref:** `YONDA-APP-003` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
 
 **Executive Summary:** Technical specification for the Flutter client engine, native CarPlay CPTemplate / Android Auto Car App architecture, battery-optimized background GPS telemetry, preemptive 30-50 km trajectory vector math, and local SQLite offline persistence.
 
 | :--- | :--- |
-| **Background GPS Drain** | `< 3.8% / hr` | Hardware-efficient background geolocation lifecycle on iOS and Android. |
-| **Geofence Breach Latency** | `< 45 ms` | Sub-50ms latency from GPS coordinate boundary trigger to audio play. |
+| **Background GPS Drain** | `&lt; 3.8% / hr` | Hardware-efficient background geolocation lifecycle on iOS and Android. |
+| **Geofence Breach Latency** | `&lt; 45 ms` | Sub-50ms latency from GPS coordinate boundary trigger to audio play. |
 | **Trajectory Cone Radius** | `30 - 50 km` | Projected forward corridor downloaded into local SQLite storage. |
-| **On-Device TTS Fallback** | `< 180 ms` | Zero-network latency voice synthesis fallback when cellular drops to 0 bars. |
+| **On-Device TTS Fallback** | `&lt; 180 ms` | Zero-network latency voice synthesis fallback when cellular drops to 0 bars. |
 
 ---
 
@@ -32,16 +32,16 @@ The mobile client is built on **Flutter 3.x (Dart)** to maximize code sharing be
 |                                FLUTTER CLIENT SUBSYSTEMS                                |
 +-----------------------------------------------------------------------------------------+
 |                                                                                         |
-|  [ Geolocation Core ]     -----> [ Trajectory Cone Engine ] (Heading + Speed Vector)    |
+|  [ Geolocation Core ]     -----&gt; [ Trajectory Cone Engine ] (Heading + Speed Vector)    |
 |         |                                      |                                        |
 |         v                                      v                                        |
-|  [ Geofence Manager ]     -----> [ Preemptive Corridors ] (30-50 km Ahead of Vector)    |
+|  [ Geofence Manager ]     -----&gt; [ Preemptive Corridors ] (30-50 km Ahead of Vector)    |
 |         |                                      |                                        |
 |         v                                      v                                        |
-|  [ Polygon Intersect ]    -----> [ Local SQLite Storage ] (Encrypted Story Bundles)     |
+|  [ Polygon Intersect ]    -----&gt; [ Local SQLite Storage ] (Encrypted Story Bundles)     |
 |         |                                      |                                        |
 |         v                                      v                                        |
-|  [ Audio-Loom Engine ]    -----> [ Multi-Track Player ] (Voice + Biome Loops + FX)      |
+|  [ Audio-Loom Engine ]    -----&gt; [ Multi-Track Player ] (Voice + Biome Loops + FX)      |
 |                                                |                                        |
 |                                                v                                        |
 |                                   [ Apple CarPlay / Android Auto ]                      |
@@ -55,7 +55,7 @@ The mobile client is built on **Flutter 3.x (Dart)** to maximize code sharing be
 
 To satisfy strict global automotive safety regulations (e.g., Apple CarPlay MFi and Android Auto Car App Quality Guidelines), Yonda enforces strict interface constraints:
 
-- **No Visual Text Scrolling**: Narration scripts are never rendered as long text blocks on vehicle screens while the vehicle is in motion (> 5 km/h).
+- **No Visual Text Scrolling**: Narration scripts are never rendered as long text blocks on vehicle screens while the vehicle is in motion (&gt; 5 km/h).
 - **Native Template Architecture**: Built using `CPTemplateApplicationSceneDelegate` and `CPListTemplate` on iOS, and `Screen` / `Template` primitives on Android Auto.
 - **Physical Rotary & Steering Controls**: Seamless integration with physical steering wheel volume knobs, play/pause switches, and rotary dial encoders.
 
@@ -75,12 +75,12 @@ class TrajectoryEngine &#123;
   static const double kDefaultCorridorKm = 40.0;
   static const double kConeSpreadAngleDeg = 35.0;
 
-  Future<void> evaluateForwardCorridor(&#123;
+  Future&lt;void&gt; evaluateForwardCorridor(&#123;
     required LatLng position,
     required double headingDegrees,
     required double speedKmh,
   &#125;) async &#123;
-    if (speedKmh < 30.0) return; // Skip stationary or pedestrian speeds
+    if (speedKmh &lt; 30.0) return; // Skip stationary or pedestrian speeds
 
     final BoundingBox forwardCone = GeoMath.computeForwardCone(
       origin: position,

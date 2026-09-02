@@ -6,11 +6,11 @@ source: v1-working-archive
 lastReviewed: 2026-09-02
 ---
 
-> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+&gt; **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
 
 # Audio-Loom Engine & Procedural Soundscapes
 
-> **Category:** `ACOUSTIC ARCHITECTURE` | **Ref:** `YONDA-AUDIO-006` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+&gt; **Category:** `ACOUSTIC ARCHITECTURE` | **Ref:** `YONDA-AUDIO-006` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
 
 **Executive Summary:** Engineering specification for the Audio-Loom multi-track engine. Details procedural ambient biome generation, DSP telemetry ducking for cabin noise, and geographic crossfade boundaries.
 
@@ -41,10 +41,10 @@ Static mono narration is structurally insufficient for an ambient experience. Th
 |                                (Distance-attenuated panning)                            |
 |                                |                                                        |
 |                                v                                                        |
-|  [ DSP KINEMATIC DUCKING ]     Velocity -> Gain Adjustment (+3dB intelligibility boost) |
+|  [ DSP KINEMATIC DUCKING ]     Velocity -&gt; Gain Adjustment (+3dB intelligibility boost) |
 |                                |                                                        |
 |                                v                                                        |
-|  [ MASTER BUS ] =============> CoreAudio / OpenSL ES -> Vehicular Output                |
+|  [ MASTER BUS ] =============&gt; CoreAudio / OpenSL ES -&gt; Vehicular Output                |
 +-----------------------------------------------------------------------------------------+
 ```
 

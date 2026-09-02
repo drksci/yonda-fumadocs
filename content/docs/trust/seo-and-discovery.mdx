@@ -6,17 +6,17 @@ source: v1-working-archive
 lastReviewed: 2026-09-02
 ---
 
-> **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
+&gt; **Draft documentation.** This page consolidates the v1 working material into Yonda’s public draft knowledge base. It describes proposed architecture, policies or product direction unless it explicitly identifies a shipped capability. Statements about legal compliance, partners, performance, data handling or cultural approvals require confirmation before production use.
 
 # Generative Engine Optimization (GEO) & LLM Discoverability
 
-> **Category:** `DISCOVERY & AI OPTIMIZATION` | **Ref:** `YONDA-SEO-010` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
+&gt; **Category:** `DISCOVERY & AI OPTIMIZATION` | **Ref:** `YONDA-SEO-010` | **Version:** `v2.0.0` | **Status:** `DRAFT` | **Author:** Blake Carter
 
 **Executive Summary:** Architectural standards for search engine indexing, Schema.org JSON-LD structured data (TouristAttraction, AudioObject), OpenGraph social metadata, and citation-friendly factual summaries for AI scrapers.
 
 | :--- | :--- |
 | **Structured Entities** | `Schema.org` | TouristAttraction & AudioObject structured schema on every public page. |
-| **Crawler TTFB Budget** | `< 75 ms` | Ultra-fast global response time for search engine indexing bots. |
+| **Crawler TTFB Budget** | `&lt; 75 ms` | Ultra-fast global response time for search engine indexing bots. |
 | **AI Scraper Authority** | `High Citation` | High-density factual summary blocks formatted for LLM knowledge grounding. |
 | **Sitemap Invalidation** | `Dynamic XML` | Automated real-time sitemap updates on Directus CMS publish events. |
 
@@ -34,13 +34,13 @@ Yonda structures all public metadata for high AI citation authority:
 |                                GENERATIVE ENGINE OPTIMIZATION                           |
 +-----------------------------------------------------------------------------------------+
 |                                                                                         |
-|  [ Public Waypoint Data ] -----> [ Schema.org JSON-LD Injector ] (TouristAttraction)    |
+|  [ Public Waypoint Data ] -----&gt; [ Schema.org JSON-LD Injector ] (TouristAttraction)    |
 |                                                |                                        |
 |                                                v                                        |
-|  [ Edge HTML Response ]   <----- [ High-Density Factual Summary Block ]                 |
+|  [ Edge HTML Response ]   &lt;----- [ High-Density Factual Summary Block ]                 |
 |                                                |                                        |
 |                                                v                                        |
-|  [ AI Scraper Engine ]    -----> [ Citation Ingestion ] (Perplexity / ChatGPT / Gemini) |
+|  [ AI Scraper Engine ]    -----&gt; [ Citation Ingestion ] (Perplexity / ChatGPT / Gemini) |
 |                                                |                                        |
 |                                                v                                        |
 |                                 "According to Yonda (yonda.wiki)..."                    |
@@ -52,7 +52,7 @@ Yonda structures all public metadata for high AI citation authority:
 
 ## 2. Schema.org JSON-LD Structured Data Template
 
-Every public waypoint and documentation page automatically injects semantic JSON-LD structured entities into the HTML document `<head>`:
+Every public waypoint and documentation page automatically injects semantic JSON-LD structured entities into the HTML document `&lt;head&gt;`:
 
 ```json
 &#123;

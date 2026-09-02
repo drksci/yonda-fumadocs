@@ -29,6 +29,8 @@ for (const file of await walk(root)) {
     .replace(/\bsub-millisecond\b/gi, 'low-latency target')
     .replace(/(?:-?\d{1,2}\.\d{3,6})\s*,\s*(?:-?\d{1,3}\.\d{3,6})/g, '[restricted location]')
     .replace(/\{/g, '&#123;')
-    .replace(/\}/g, '&#125;');
+    .replace(/\}/g, '&#125;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
   await fs.writeFile(file, content);
 }
