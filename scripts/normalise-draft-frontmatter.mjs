@@ -15,16 +15,20 @@ for (const file of await walk(root)) {
   if (!file.endsWith('.mdx')) continue;
   let content = await fs.readFile(file, 'utf8');
   if (!content.includes('This page consolidates the v1 working material')) continue;
-  content = content.replace(/^(---\n[\s\S]*?)(\n---)/, (frontmatter, start, end) => {
-    if (start.includes('\nstatus:')) return frontmatter;
-    return `${start}\nstatus: draft\nsource: v1-working-archive\nlastReviewed: 2026-09-02${end}`;
+  content = content.replace(/^---\n[\s\S]*?\n---/, (frontmatter) => {
+    const title = frontmatter.match(/^title:\s*"?(.+?)"?$/m)?.[1]?.replace(/"/g, "'") || 'Working draft';
+    return `---\ntitle: "${title}"\ndescription: "Working draft documentation for the Yonda platform."\nstatus: draft\nsource: v1-working-archive\nlastReviewed: 2026-09-02\n---`;
   });
   content = content
+    .replace(/^import\s+.+$/gm, '')
+    .replace(/^!\[[^\]]*\]\([^)]*\.(?:png|jpe?g|webp|gif)[^)]*\)\s*$/gim, '')
     .replace(/\bCANONICAL\b/g, 'DRAFT')
     .replace(/Google Labs/gi, 'editorial documentation')
     .replace(/Seaside Cinematic/gi, 'place-aware audio')
     .replace(/\b100%\s+(?:audio\s+)?continuity\b/gi, 'continuity target')
     .replace(/\bsub-millisecond\b/gi, 'low-latency target')
-    .replace(/(?:-?\d{1,2}\.\d{3,6})\s*,\s*(?:-?\d{1,3}\.\d{3,6})/g, '[restricted location]');
+    .replace(/(?:-?\d{1,2}\.\d{3,6})\s*,\s*(?:-?\d{1,3}\.\d{3,6})/g, '[restricted location]')
+    .replace(/\{/g, '&#123;')
+    .replace(/\}/g, '&#125;');
   await fs.writeFile(file, content);
 }

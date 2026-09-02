@@ -1,6 +1,6 @@
 ---
 title: "Flutter Cross-Platform Client & CarPlay / Android Auto Engine"
-description: "Flutter Cross-Platform Client & CarPlay / Android Auto Engine"
+description: "Working draft documentation for the Yonda platform."
 status: draft
 source: v1-working-archive
 lastReviewed: 2026-09-02
@@ -63,23 +63,23 @@ To satisfy strict global automotive safety regulations (e.g., Apple CarPlay MFi 
 
 ## 3. Preemptive Trajectory Caching Vector Mathematics
 
-When a vehicle travels at highway speeds ($v \ge 50\text{ km/h}$), the client projects a forward cone defined by:
+When a vehicle travels at highway speeds ($v \ge 50\text&#123; km/h&#125;$), the client projects a forward cone defined by:
 
-$$\vec{P}_{\text{ahead}} = \vec{P}_{\text{current}} + \Delta d \cdot \begin{bmatrix} \cos(\theta) \\ \sin(\theta) \end{bmatrix}$$
+$$\vec&#123;P&#125;_&#123;\text&#123;ahead&#125;&#125; = \vec&#123;P&#125;_&#123;\text&#123;current&#125;&#125; + \Delta d \cdot \begin&#123;bmatrix&#125; \cos(\theta) \\ \sin(\theta) \end&#123;bmatrix&#125;$$
 
-Where $\theta$ is the vehicle heading angle and $\Delta d \in [30\text{ km}, 50\text{ km}]$.
+Where $\theta$ is the vehicle heading angle and $\Delta d \in [30\text&#123; km&#125;, 50\text&#123; km&#125;]$.
 
 ```dart
 // Preemptive Trajectory Caching (lib/services/trajectory_engine.dart)
-class TrajectoryEngine {
+class TrajectoryEngine &#123;
   static const double kDefaultCorridorKm = 40.0;
   static const double kConeSpreadAngleDeg = 35.0;
 
-  Future<void> evaluateForwardCorridor({
+  Future<void> evaluateForwardCorridor(&#123;
     required LatLng position,
     required double headingDegrees,
     required double speedKmh,
-  }) async {
+  &#125;) async &#123;
     if (speedKmh < 30.0) return; // Skip stationary or pedestrian speeds
 
     final BoundingBox forwardCone = GeoMath.computeForwardCone(
@@ -91,8 +91,8 @@ class TrajectoryEngine {
 
     // Synchronize upcoming waypoints and Audio-Loom assets into local SQLite
     await OfflineDatabase.syncBoundingBox(forwardCone);
-  }
-}
+  &#125;
+&#125;
 ```
 
 ---

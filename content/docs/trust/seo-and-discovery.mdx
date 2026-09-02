@@ -1,6 +1,6 @@
 ---
 title: "Generative Engine Optimization (GEO) & LLM Discoverability"
-description: "Category: DISCOVERY & AI OPTIMIZATION | Ref: YONDA-SEO-010 | Version: v2.0.0 | Status: DRAFT | Author: Blake Carter"
+description: "Working draft documentation for the Yonda platform."
 status: draft
 source: v1-working-archive
 lastReviewed: 2026-09-02
@@ -55,30 +55,30 @@ Yonda structures all public metadata for high AI citation authority:
 Every public waypoint and documentation page automatically injects semantic JSON-LD structured entities into the HTML document `<head>`:
 
 ```json
-{
+&#123;
   "@context": "https://schema.org",
   "@type": "TouristAttraction",
   "name": "The Ancient Granite Ridge",
   "description": "Pre-Cambrian granite formation along the Great Dividing Range.",
-  "geo": {
+  "geo": &#123;
     "@type": "GeoCoordinates",
     "latitude": -35.4461,
     "longitude": 149.7994
-  },
-  "audio": {
+  &#125;,
+  "audio": &#123;
     "@type": "AudioObject",
     "name": "Granite Pass Oral Narrative",
     "contentUrl": "https://cdn.yonda.fm/audio/wp_granite_vocal.m4a",
     "duration": "PT2M22S",
     "encodingFormat": "audio/mp4"
-  },
+  &#125;,
   "isAccessibleForFree": true,
-  "publisher": {
+  "publisher": &#123;
     "@type": "Organization",
     "name": "Yonda Ecosystem",
     "url": "https://yonda.wiki"
-  }
-}
+  &#125;
+&#125;
 ```
 
 ---
